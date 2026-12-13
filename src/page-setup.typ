@@ -194,6 +194,7 @@
     )
 
     set text(font: fonts.serif, size: font-sizes.base, lang: lang, overhang: false)
+    show math.equation: set text(font: fonts.math)
     set par(
         justify: true,
         first-line-indent: 0pt,

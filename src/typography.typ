@@ -5,6 +5,7 @@
     serif: ("Libertinus Serif",),
     sans: ("Libertinus Sans",),
     mono: ("Libertinus Mono",),
+    math: ("Libertinus Math",),
 )
 
 // Font sizes per paper format as per KSP Handbook p. 13 (native, no scaling).
