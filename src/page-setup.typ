@@ -1,8 +1,8 @@
 // page-setup.typ — shared document style engine
 //
 // Provides the dynamic page and style configuration used by the thesis template:
-//   _header               — context-aware running header
-//   _draft-indicator()   — "ENTWURF"/"DRAFT" watermark
+//   running-header()     — context-aware running header
+//   draft-indicator()    — "ENTWURF"/"DRAFT" watermark
 //   setup-page()         — full document style setup (page, headings, figures, code)
 //   setup-front-matter() — Roman numeral pagination wrapper
 //   setup-back-matter()  — heading numbering suppression wrapper
@@ -24,7 +24,7 @@
 // Even page: chapter number and title
 // Odd page:  section title, falls back to chapter title.
 // Suppressed on chapter-opening pages and before the first chapter.
-#let _header(font-sizes) = context {
+#let running-header(font-sizes) = context {
     set text(font: fonts.sans, size: font-sizes.small)
     set par(spacing: par-spacing / 2)
     let this-page = here().page()
@@ -84,7 +84,7 @@
 
 // ── Draft indicator ───────────────────────────────────────────────────────
 
-#let _draft-indicator(lang, draft-info, font-sizes) = place(
+#let draft-indicator(lang, draft-info, font-sizes) = place(
     bottom + center,
     dy: -6mm,
     box(
@@ -171,9 +171,9 @@
         height: page-dimensions.height,
         margin: body-margins,
         binding: left,
-        header: _header(font-sizes),
+        header: running-header(font-sizes),
         foreground: if draft {
-            _draft-indicator(lang, draft-info, font-sizes)
+            draft-indicator(lang, draft-info, font-sizes)
         } else {
             none
         },

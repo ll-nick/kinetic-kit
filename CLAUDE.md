@@ -80,7 +80,7 @@ The template exports no outline functions. `setup-outlines` styles, names and bo
 | File | Purpose |
 |------|---------|
 | `thesis.typ` | `thesis()` — the entry point and the document structure it assembles |
-| `page-setup.typ` | Shared style engine — `setup-page()`, the `_header` running header, draft indicator, section pagination wrappers (`setup-front-matter`/`setup-back-matter`/`setup-content`/`setup-appendix`) |
+| `page-setup.typ` | Shared style engine — `setup-page()`, the `running-header`, draft indicator, section pagination wrappers (`setup-front-matter`/`setup-back-matter`/`setup-content`/`setup-appendix`) |
 | `pagination.typ` | `break-to-odd-page()` — the one page break that starts a recto and leaves the filler page blank; every site that moves to an odd page goes through it |
 | `kit-colors.typ` | KIT color palette + syntax highlighting colors |
 | `typography.typ` | Font configuration (Libertinus family) and KSP-required sizes per format (`font-sizes-by-format`) |
