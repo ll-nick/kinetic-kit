@@ -6,6 +6,7 @@
 #set text(font: kit-style.fonts.serif)
 #set text(font: kit-style.fonts.sans)
 #set text(font: kit-style.fonts.mono)
+#set text(font: kit-style.fonts.math)
 
 // font-sizes-by-format — dict keyed by format; each entry must have length fields
 #let font-sizes = kit-style.font-sizes-by-format.at("a5")
