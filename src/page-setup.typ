@@ -243,8 +243,9 @@
     }
 
     // ── Code listings ─────────────────────────────────────────────────────
+    show raw: set text(font: fonts.mono)
     show raw.where(block: true): it => {
-        set text(font: fonts.mono, size: font-sizes.small)
+        set text(size: font-sizes.small)
         block(
             width: 100%,
             fill: luma(245),
