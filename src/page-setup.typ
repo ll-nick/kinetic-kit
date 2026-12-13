@@ -194,6 +194,7 @@
     )
 
     set text(font: fonts.serif, size: font-sizes.base, lang: lang, overhang: false)
+    show math.equation: set text(font: fonts.math)
     set par(
         justify: true,
         first-line-indent: 0pt,
@@ -242,8 +243,9 @@
     }
 
     // ── Code listings ─────────────────────────────────────────────────────
+    show raw: set text(font: fonts.mono)
     show raw.where(block: true): it => {
-        set text(font: fonts.mono, size: font-sizes.small)
+        set text(size: font-sizes.small)
         block(
             width: 100%,
             fill: luma(245),
