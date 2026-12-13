@@ -2,7 +2,7 @@
 
 #import "typography.typ": font-sizes-by-format, fonts
 
-#let _labels = (
+#let title-page-labels = (
     degree-preamble: "Zur Erlangung des akademischen Grades",
     degree-one: "eines", // masculine
     degree-one-f: "einer", // feminine
@@ -129,8 +129,10 @@
 
     align(center)[
         #text(size: font-sizes.base)[
-            #_labels.degree-preamble
-            #if author-male { _labels.degree-one } else { _labels.degree-one-f }
+            #title-page-labels.degree-preamble
+            #if author-male { title-page-labels.degree-one } else {
+                title-page-labels.degree-one-f
+            }
         ]
         \
         #v(3mm)
@@ -140,21 +142,25 @@
         \
         #v(5mm)
         #text(size: font-sizes.base)[
-            #if status-approved { _labels.accepted-at } else { _labels.submitted-at }
+            #if status-approved { title-page-labels.accepted-at } else {
+                title-page-labels.submitted-at
+            }
             #department \
             #university-genitive
         ]
         \
         #v(3mm)
         #text(size: font-sizes.base, weight: "bold")[
-            #if status-approved { _labels.accepted } else { _labels.submitted }
+            #if status-approved { title-page-labels.accepted } else {
+                title-page-labels.submitted
+            }
         ]
         \
         #v(0.5mm)
-        #text(size: font-sizes.title-info)[#_labels.dissertation]
+        #text(size: font-sizes.title-info)[#title-page-labels.dissertation]
         \
         #v(0.5mm)
-        #text(size: font-sizes.base)[#_labels.by]
+        #text(size: font-sizes.base)[#title-page-labels.by]
         \
         #v(0.5mm)
         #text(size: font-sizes.author, weight: "bold")[#author-full]
@@ -169,11 +175,17 @@
             columns: (auto, 1fr),
             column-gutter: 1em,
             row-gutter: 3mm,
-            [#_labels.exam-date], if exam-date != none { exam-date } else { "–" },
-            if main-advisor-male { [#_labels.advisor] } else { [#_labels.advisor-f] },
+            [#title-page-labels.exam-date],
+            if exam-date != none { exam-date } else { "–" },
+
+            if main-advisor-male { [#title-page-labels.advisor] } else {
+                [#title-page-labels.advisor-f]
+            },
             if main-advisor != none { main-advisor } else { "–" },
 
-            if co-advisor-male { [#_labels.co-advisor] } else { [#_labels.co-advisor-f] },
+            if co-advisor-male { [#title-page-labels.co-advisor] } else {
+                [#title-page-labels.co-advisor-f]
+            },
             if co-advisor != none { co-advisor } else { "–" },
         )
         v(4mm)

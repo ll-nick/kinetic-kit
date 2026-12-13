@@ -23,7 +23,7 @@ Either way you get a ready-to-fill `main.typ`.
 
 To add the template to an existing document instead, import it and apply it with a show rule:
 
-```typst
+```typst no-run
 #import "@preview/kinetic-kit:0.2.2": thesis
 
 #show: thesis.with(
@@ -161,7 +161,7 @@ Typst's built-in `outline` is styled, named and bookmarked for you,
 so the table of contents and the back-matter list pages are ordinary `outline(..)` calls
 placed in the `front-matter` / `back-matter` content of `thesis()`.
 
-```typst
+```typst no-run
 #show: thesis.with(
   front-matter: [
     #outline()
@@ -228,7 +228,7 @@ Anything else is your document's vocabulary, so you declare it.
 
 **Declaring a kind.** Give it a `supplement`, either one value or one per language:
 
-```typst
+```typst no-run
 #show: thesis.with(
   figure-kinds: (
     (kind: "algorithm", supplement: (de: [Algorithmus], en: [Algorithm])),
@@ -239,7 +239,7 @@ Anything else is your document's vocabulary, so you declare it.
 
 Then tag the figure:
 
-```typst
+```typst no-run
 #figure(
   algorithm-body,
   caption: [This is an algorithm.],
@@ -267,7 +267,7 @@ A declared kind needs a `title` of its own; the template only names `image`, `ta
 
 Set `draft: true` to show an "ENTWURF" (German) or "DRAFT" (English) watermark on every page. Pass `draft-info` for an additional version string:
 
-```typst
+```typst no-run
 #show: thesis.with(
   // ...
   draft:      true,
@@ -292,7 +292,7 @@ Use the [glossarium](https://typst.app/universe/package/glossarium) package for 
 
 **Important:** `#show: make-glossary` must appear *before* `#show: thesis.with(...)`. Forgetting this causes silent failure — abbreviations will not expand.
 
-```typst
+```typst no-run
 #import "@preview/kinetic-kit:0.2.2": thesis
 #import "@preview/glossarium:0.5.10": make-glossary, register-glossary, print-glossary
 
@@ -327,7 +327,7 @@ For a nicer two-column grid layout (bold abbreviation on the left, long form on 
 
 Use the [drafting](https://typst.app/universe/package/drafting) package to add margin notes during writing. Tie `is-draft` to both the watermark and note visibility so they are toggled in one place:
 
-```typst
+```typst no-run
 #import "@preview/kinetic-kit:0.2.2": thesis
 #import "@preview/drafting:0.2.2": set-margin-note-defaults, margin-note
 

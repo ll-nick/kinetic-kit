@@ -12,11 +12,11 @@
 
 // Fields an entry may carry. Anything else is a typo and is rejected outright,
 // since a misspelled field would otherwise fail silently.
-#let _entry-fields = ("kind", "supplement")
+#let entry-fields = ("kind", "supplement")
 
 // Lift one of the template's own strings into the per-language shape that entries
 // use, covering every language `t` defines rather than a fixed de/en pair.
-#let _localized(key) = {
+#let localized-supplement(key) = {
     let variants = (:)
     for lang in t.keys() {
         variants.insert(lang, t.at(lang).at(key))
@@ -27,13 +27,13 @@
 // Typst's built-in kinds. These are the only ones the template carries strings
 // for, because their names are template chrome rather than the document's own
 // vocabulary.
-#let _builtin-kinds = (
-    figure: (kind: image, supplement: _localized("figure")),
-    table: (kind: table, supplement: _localized("table")),
-    listing: (kind: raw, supplement: _localized("listing")),
+#let builtin-kinds = (
+    figure: (kind: image, supplement: localized-supplement("figure")),
+    table: (kind: table, supplement: localized-supplement("table")),
+    listing: (kind: raw, supplement: localized-supplement("listing")),
 )
 
-#let _builtin-kind-values = _builtin-kinds.values().map(builtin => builtin.kind)
+#let builtin-kind-values = builtin-kinds.values().map(builtin => builtin.kind)
 
 /// Pick the variant of a per-language value that matches a language.
 ///
@@ -81,7 +81,7 @@
 
 // Validate one declaration. `declared` holds the kinds already taken by earlier
 // entries, so that a repeat is reported as such rather than silently winning.
-#let _check-entry(entry, declared) = {
+#let check-entry(entry, declared) = {
     assert(
         type(entry) == dictionary,
         message: "figure-kinds entries must be dictionaries, found " + repr(type(entry)),
@@ -98,18 +98,18 @@
     )
     for field in entry.keys() {
         assert(
-            field in _entry-fields,
+            field in entry-fields,
             message: "figure kind "
                 + repr(entry.kind)
                 + ": unknown field "
                 + repr(field)
                 + " (expected one of "
-                + _entry-fields.map(repr).join(", ")
+                + entry-fields.map(repr).join(", ")
                 + ")",
         )
     }
     assert(
-        entry.kind not in _builtin-kind-values,
+        entry.kind not in builtin-kind-values,
         message: repr(entry.kind)
             + " is a built-in figure kind and cannot be redeclared.",
     )
@@ -142,11 +142,11 @@
             + repr(type(figure-kinds)),
     )
 
-    let resolved = _builtin-kinds.values()
+    let resolved = builtin-kinds.values()
 
     let declared = ()
     for entry in figure-kinds {
-        _check-entry(entry, declared)
+        check-entry(entry, declared)
         declared.push(entry.kind)
         resolved.push(entry)
     }

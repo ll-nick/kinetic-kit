@@ -32,7 +32,7 @@
     // across all heading levels aligns at the same horizontal position.
     // The indent width is determined by the longest numbering present in the
     // document (i.e. the deepest heading level), measured at that level's font size.
-    let _heading-grid(it) = {
+    let heading-grid(it) = {
         // Font size for each heading depth — used when measuring number widths.
         // Index 0 is unused; depths start at 1.
         let depth-sizes = (
@@ -123,7 +123,7 @@
                 weight: "bold",
                 hyphenate: false,
             )
-            #context _heading-grid(it)
+            #context heading-grid(it)
         ]
     }
 

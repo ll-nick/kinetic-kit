@@ -14,16 +14,16 @@
 // targets, so a list page has to be named. These are the kinds the template has a
 // word for; any other kind belongs to the document's own vocabulary and titles its
 // own list page.
-#let _builtin-list-titles = (
+#let builtin-list-titles = (
     (image, "list-of-figures"),
     (table, "list-of-tables"),
     (raw, "list-of-listings"),
 )
 
 // The heading a list page gets in place of the title Typst would print itself.
-#let _list-page-heading(kind, title) = context {
+#let list-page-heading(kind, title) = context {
     let resolved = if title != auto { title } else {
-        let named = _builtin-list-titles.find(entry => entry.at(0) == kind)
+        let named = builtin-list-titles.find(entry => entry.at(0) == kind)
         if named == none {
             panic(
                 "the list page for figure kind "
@@ -69,7 +69,7 @@
         if it.title == none or kind == none {
             it
         } else {
-            _list-page-heading(kind, it.title)
+            list-page-heading(kind, it.title)
             outline(..it.fields(), title: none)
         }
     }

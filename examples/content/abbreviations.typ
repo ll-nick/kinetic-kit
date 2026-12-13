@@ -6,7 +6,7 @@
 
 #import "@preview/glossarium:0.5.10": print-glossary
 
-#let _abbrev-entry(entry, ..args) = grid(
+#let abbrev-entry(entry, ..args) = grid(
     columns: (2cm, 1fr),
     // Move entries to the top of the row
     // Since there is no border stroke,
@@ -23,6 +23,6 @@
     print-glossary(
         abbrevs,
         disable-back-references: true,
-        user-print-gloss: _abbrev-entry,
+        user-print-gloss: abbrev-entry,
     )
 }

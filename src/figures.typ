@@ -7,7 +7,7 @@
 // enclosing block, so rules emitted straight into the loop body would never reach the
 // document. Re-wrapping the accumulated content each pass puts every rule ahead of
 // everything it has to style.
-#let _setup-supplements(kinds, lang, body) = {
+#let setup-supplements(kinds, lang, body) = {
     let styled = body
     for entry in kinds {
         styled = {
@@ -56,7 +56,7 @@
     } else {
         t.at(lang).figure
     })
-    show: _setup-supplements.with(resolve-figure-kinds(figure-kinds), lang)
+    show: setup-supplements.with(resolve-figure-kinds(figure-kinds), lang)
     show figure.where(kind: table): set figure.caption(position: top)
     set table(stroke: 0.3pt)
 
